@@ -1,0 +1,4 @@
+interface:
+  display_name: "chris-publish-html"
+  short_description: "制作暖白纸色、墨绿主题的精致 HTML 页面，保留 SVG 流程图风格"
+  default_prompt: "使用 $chris-publish-html，将以下内容制作成暖白纸色、墨绿主题的独立 HTML，并按需要绘制同风格流程图。"

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>清晰的信息，安静的表达 · HTML 风格底稿</title>
+<style>
+:root{--ink:#172e2b;--muted:#516760;--line:#cdd7d1;--green:#126453;--rust:#864625;--paper:#f6f7f1;--white:#fffef9;--mono:'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}a{color:inherit}a:focus-visible{outline:3px solid #127266;outline-offset:3px}.shell{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,54px)}header{border-bottom:1px solid var(--line)}.nav{display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:16px}.brand{font-size:22px;letter-spacing:-1px;font-weight:760;display:flex;align-items:center;gap:10px}.brand i{width:18px;height:18px;display:inline-block;background:repeating-linear-gradient(90deg,var(--green) 0 3px,transparent 3px 6px);transform:skew(-16deg)}nav{display:flex;gap:24px;font-size:14px}nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--green);text-decoration:underline}.hero{display:flex;justify-content:space-between;align-items:center;gap:36px;margin:48px 0 32px}.eyebrow,.tag,.date,.deadline strong{font-family:var(--mono)}.eyebrow{font-size:12px;font-weight:650;letter-spacing:.12em;color:var(--green)}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.4vw,61px);line-height:1.18;letter-spacing:-.05em;margin:10px 0 14px}.lead{font-size:17px;line-height:1.7;max-width:755px;color:var(--muted)}.deadline{border-left:2px solid #709986;padding:0 4px 0 24px;flex:none}.deadline strong{font-size:38px;line-height:1.4;display:block;font-weight:500;letter-spacing:-.06em}.deadline small{color:var(--muted)}.panel{border:1px solid #b6c5bc;background:var(--white);border-radius:14px;overflow:hidden}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 24px;border-bottom:1px solid var(--line)}h2{font-size:clamp(22px,2.4vw,32px);letter-spacing:-.035em}h3{font-size:20px;line-height:1.5}.panelhead h2{font-size:22px}.legend{display:flex;gap:18px;color:var(--muted);font-size:13px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:24px;border-top:2px solid #617977}.legend .feedback{border-top:2px dashed #178072}.scroll{overflow-x:auto;background-image:radial-gradient(#d8e1d9 .7px,transparent .7px);background-size:16px 16px}.scroll svg{display:block;width:100%;min-width:850px}.wire{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.flow{stroke:#617977}.signal{stroke:#178072;stroke-dasharray:6 5}.divider{stroke:#d3ddd5}.node rect{stroke-width:1.2}.production rect{fill:#e6f1e8;stroke:#85a994}.training rect{fill:#f8ebdf;stroke:#c7a58c}.neutral rect{fill:#f4f5ee;stroke:#acb8aa}.nodeTag{font-size:12px;font-weight:700;fill:var(--green)}.training .nodeTag{fill:var(--rust)}.neutral .nodeTag{fill:var(--muted)}.nodeTitle,.endTitle{font-weight:700;fill:var(--ink);font-size:19px}.nodeText,.endText{font-size:14px;fill:#3f554d}.endTitle,.endText{fill:#f7faf5}.edgeLabel{font-size:13px;fill:#50665c}.laneTitle{fill:#52685d;font-size:14px;font-weight:700;letter-spacing:1px}svg a:hover rect,svg a:focus rect{stroke:var(--ink);stroke-width:2.5}.caption{padding:12px 24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.mobile-hint{display:none}.section{margin:52px 0}.intro{margin:8px 0 20px;color:var(--muted)}.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.role{background:var(--white);border:1px solid var(--line);border-radius:9px;padding:19px 20px;border-top:3px solid #7ba38b;scroll-margin-top:24px}.role.train{border-top-color:#b78563}.role:target{outline:3px solid #548577;outline-offset:2px}.tag{font-size:12px;color:var(--green);font-weight:700}.train .tag{color:var(--rust)}.role h3{margin:5px 0 9px}.question{font-weight:600;font-size:15px}.role dl{font-size:14px;color:#3e514a;margin:14px 0 0}.role dt{color:var(--muted);font-size:12px;font-weight:700;margin:12px 0 3px}.role dd{margin:0}.timeline{border-top:2px solid var(--ink)}.step{display:grid;grid-template-columns:155px 170px 1fr;column-gap:22px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--line)}.date{font-weight:650;font-size:17px}.step small{display:block;color:var(--muted);font:12px/1.6 sans-serif}.step h3{font-size:17px}.step p,.notes p{font-size:15px;color:#41564e}.notes{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-block:40px}.notes article{border-top:2px solid #839c89;padding-top:15px}.notes h3{margin-bottom:8px}.notes p+p{margin-top:8px}footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:13px}
+@media(max-width:900px){.roles{grid-template-columns:repeat(2,1fr)}.mobile-hint{display:inline}.hero{gap:16px}.step{grid-template-columns:126px 140px 1fr;gap:14px}}
+@media(max-width:650px){.hero{display:block;margin:26px 0 22px}.deadline{display:flex;align-items:baseline;gap:12px;margin-top:16px;padding-left:10px}.deadline strong{font-size:21px}.nav{min-height:56px}.brand{font-size:19px}nav{gap:12px;font-size:13px}.lead{font-size:15px}.panelhead{align-items:flex-start;flex-direction:column;padding:14px 16px;gap:4px}.caption{padding:10px 16px}.roles,.notes{grid-template-columns:1fr}.step{grid-template-columns:125px 1fr;gap:5px}.step p{grid-column:1/-1}.section{margin:34px 0}.notes{gap:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A4 landscape;margin:12mm}body{background:white;font-size:11pt}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.shell{max-width:none;padding:0}.nav{min-height:0}.hero{margin:10px 0}.hero h1{font-size:28px}nav,.mobile-hint{display:none!important}.panel,.step,.role,.notes article{break-inside:avoid}.scroll{overflow:visible}.scroll svg{min-width:0;width:auto;max-width:100%;height:106mm;margin:auto}.panelhead,.caption{padding:5px 12px}.section{margin:22px 0}.roles{grid-template-columns:repeat(3,1fr)}.role{padding:10px}.intro{margin-bottom:8px}.section h2{break-after:avoid}.notes{gap:20px}.hero .lead{font-size:13px}}
+.nav{flex-wrap:wrap;padding-block:10px}.nav nav{flex-wrap:wrap}.hero>div:first-child{min-width:0}h1,h2,h3,p,dd{overflow-wrap:anywhere}.scroll:focus-visible{outline:3px solid var(--green);outline-offset:-3px}svg a:focus-visible{outline:none}
+
+</style>
+</head>
+<body>
+<header><div class="shell nav"><span class="brand"><i aria-hidden="true"></i>设计底稿</span><nav aria-label="页内导航"><a href="#flow">流程图</a><a href="#details">模块说明</a><a href="#stages">工作阶段</a></nav></div></header>
+<main class="shell">
+<div class="hero"><div><div class="eyebrow">HTML DESIGN / STYLE REFERENCE</div><h1>清晰的信息，安静的表达</h1><p class="lead">以暖白纸面承载内容，用墨绿建立层次。通过克制的线条、适度的留白和清晰的流程关系，让复杂信息更容易阅读。</p></div></div>
+<section class="panel" id="flow" aria-labelledby="flowheading">
+<div class="panelhead"><h2 id="flowheading">从材料到成品</h2><div class="legend"><span><i></i>主流程与结果</span><span><i class="feedback"></i>质量反馈</span></div></div>
+<div class="scroll" tabindex="0" aria-label="可横向滚动的工作流程图">
+<svg aria-labelledby="flow-title flow-desc" role="group" viewBox="0 0 1120 580" xmlns="http://www.w3.org/2000/svg">
+<title id="flow-title">从材料到成品的工作流程</title>
+<desc id="flow-desc">材料经过结构梳理、内容编排形成页面草稿；质量评估向结构梳理提供反馈。草稿并行经过内容、视觉及阅读检查，再汇总形成独立 HTML。可选择流程节点查看下方对应说明。</desc>
+<defs>
+<marker id="arrow-flow" markerHeight="6" markerWidth="6" orient="auto-start-reverse" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M0,0 L10,5 L0,10 z" fill="#617977">
+</path>
+</marker>
+<marker id="signal" markerHeight="6" markerWidth="6" orient="auto-start-reverse" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M0,0 L10,5 L0,10 z" fill="#178072">
+</path>
+</marker>
+</defs>
+<text class="laneTitle" text-anchor="start" x="26" y="31">内容组织</text>
+<path class="wire flow" d="M202 99 H269" marker-end="url(#arrow-flow)">
+</path>
+<path class="wire flow" d="M485 99 H547" marker-end="url(#arrow-flow)">
+</path>
+<path class="wire flow" d="M769 99 H871" marker-end="url(#arrow-flow)">
+</path>
+<text class="edgeLabel" text-anchor="middle" x="234" y="87">材料</text>
+<text class="edgeLabel" text-anchor="middle" x="516" y="87">结构</text>
+<text class="edgeLabel" text-anchor="middle" x="819" y="87">形成页面</text>
+<path class="wire flow" d="M657 141 V193" marker-end="url(#arrow-flow)">
+</path>
+<text class="edgeLabel" text-anchor="start" x="672" y="171">结构与内容</text>
+<path class="wire signal" d="M549 235 H378 V143" marker-end="url(#signal)">
+</path>
+<text class="edgeLabel" text-anchor="start" x="397" y="223">改进建议</text>
+<path class="wire flow" d="M985 141 V339">
+</path>
+<text class="edgeLabel" text-anchor="end" x="971" y="243">页面草稿</text>
+<line class="divider" x1="26" x2="945" y1="291" y2="291">
+</line>
+<text class="laneTitle" text-anchor="start" x="26" y="322">并行校验 · 汇总交付</text>
+<path class="wire flow" d="M985 339 H170 V366" marker-end="url(#arrow-flow)">
+</path>
+<path class="wire flow" d="M561 339 V366" marker-end="url(#arrow-flow)">
+</path>
+<path class="wire flow" d="M985 339 V366" marker-end="url(#arrow-flow)">
+</path>
+<circle cx="561" cy="339" fill="#617977" r="3.3">
+</circle>
+<circle cx="985" cy="339" fill="#617977" r="3.3">
+</circle>
+<path class="wire flow" d="M170 450 V473 H561">
+</path>
+<path class="wire flow" d="M985 450 V473 H561">
+</path>
+<path class="wire flow" d="M561 450 V500" marker-end="url(#arrow-flow)">
+</path>
+<circle cx="561" cy="473" fill="#617977" r="3.3">
+</circle>
+<g class="node neutral">
+<rect height="84" rx="9" width="176" x="26" y="57">
+</rect>
+<text class="nodeTag" text-anchor="start" x="41" y="79">输入</text>
+<text class="nodeTitle" text-anchor="start" x="41" y="105">原始材料</text>
+<text class="nodeText" text-anchor="start" x="41" y="127">文本、数据与现有图表</text>
+</g>
+<a aria-label="查看梳理信息关系说明" href="#r01">
+<g class="node production">
+<rect height="84" rx="9" width="215" x="270" y="57">
+</rect>
+<text class="nodeTag" text-anchor="start" x="285" y="79">01  /  结构</text>
+<text class="nodeTitle" text-anchor="start" x="285" y="105">梳理信息关系</text>
+<text class="nodeText" text-anchor="start" x="285" y="127">确认主线、层级与依赖</text>
+</g>
+</a>
+<a aria-label="查看组织内容模块说明" href="#r02">
+<g class="node production">
+<rect height="84" rx="9" width="220" x="549" y="57">
+</rect>
+<text class="nodeTag" text-anchor="start" x="564" y="79">02  /  编排</text>
+<text class="nodeTitle" text-anchor="start" x="564" y="105">组织内容模块</text>
+<text class="nodeText" text-anchor="start" x="564" y="127">用合适的组件承载信息</text>
+</g>
+</a>
+<g class="node neutral">
+<rect height="84" rx="9" width="220" x="873" y="57">
+</rect>
+<text class="nodeTag" text-anchor="start" x="888" y="79">共享草稿</text>
+<text class="nodeTitle" text-anchor="start" x="888" y="105">可阅读页面</text>
+<text class="nodeText" text-anchor="start" x="888" y="127">整合正文、图表与说明</text>
+</g>
+<a aria-label="查看评估信息质量说明" href="#r03">
+<g class="node production">
+<rect height="84" rx="9" width="220" x="549" y="194">
+</rect>
+<text class="nodeTag" text-anchor="start" x="564" y="216">03  /  反馈</text>
+<text class="nodeTitle" text-anchor="start" x="564" y="242">评估信息质量</text>
+<text class="nodeText" text-anchor="start" x="564" y="264">发现缺口并回到上游</text>
+</g>
+</a>
+<a aria-label="查看核对表达说明" href="#r04">
+<g class="node training">
+<rect height="83" rx="9" width="288" x="26" y="367">
+</rect>
+<text class="nodeTag" text-anchor="start" x="41" y="389">04  /  内容</text>
+<text class="nodeTitle" text-anchor="start" x="41" y="415">核对表达</text>
+<text class="nodeText" text-anchor="start" x="41" y="437">检查术语、事实与逻辑</text>
+</g>
+</a>
+<a aria-label="查看校对版式说明" href="#r05">
+<g class="node training">
+<rect height="83" rx="9" width="268" x="427" y="367">
+</rect>
+<text class="nodeTag" text-anchor="start" x="442" y="389">05  /  视觉</text>
+<text class="nodeTitle" text-anchor="start" x="442" y="415">校对版式</text>
+<text class="nodeText" text-anchor="start" x="442" y="437">检查层级、对齐与留白</text>
+</g>
+</a>
+<a aria-label="查看验证阅读体验说明" href="#r06">
+<g class="node training">
+<rect height="83" rx="9" width="238" x="855" y="367">
+</rect>
+<text class="nodeTag" text-anchor="start" x="870" y="389">06  /  阅读</text>
+<text class="nodeTitle" text-anchor="start" x="870" y="415">验证阅读体验</text>
+<text class="nodeText" text-anchor="start" x="870" y="437">检查手机、链接与打印</text>
+</g>
+</a>
+<rect fill="#233d39" height="56" rx="9" width="750" x="185" y="502">
+</rect>
+<text class="endTitle" text-anchor="start" x="211" y="536">汇总交付</text>
+<text class="endText" text-anchor="start" x="326" y="536">内容清晰 · 视觉一致 · 阅读顺畅</text>
+<path d="M657 530 h58 m-7 -5 7 5 -7 5" fill="none" stroke="#9ab4ab" stroke-width="1.6">
+</path>
+<text class="endTitle" text-anchor="start" x="741" y="536">独立 HTML</text>
+</svg>
+</div>
+<div class="caption"><span class="mobile-hint">横向滑动可查看全图。</span>选择节点可跳转到对应说明。实线连接主流程，虚线将改进建议带回上游；三个检查环节并行汇总。</div>
+</section>
+<section class="section" id="details"><h2>模块与表达</h2><p class="intro">以下为组件示例，展示同一套视觉语言中的不同信息角色。实际页面按内容增删模块。</p><div class="roles">
+<article class="role " id="r01"><span class="tag">01 / 结构</span><h3>梳理信息关系</h3><p class="question">先明确读者需要理解什么。</p><dl><dt>组织方式</dt><dd>从已有材料提炼主线，把同类信息放在一起，用标题说明每一层的作用。</dd><dt>适用组件</dt><dd>标题摘要、分节说明，以及展示关系的流程图。</dd></dl></article>
+<article class="role " id="r02"><span class="tag">02 / 编排</span><h3>组织内容模块</h3><p class="question">让内容拥有合适的容器。</p><dl><dt>组织方式</dt><dd>并列事项用卡片，顺序事项用列表，依赖关系用流程图；模块数量随内容调整。</dd><dt>表达重点</dt><dd>同一模块内部保持相近的信息密度，不为凑齐版式添加事实。</dd></dl></article>
+<article class="role " id="r03"><span class="tag">03 / 反馈</span><h3>评估信息质量</h3><p class="question">让反馈返回需要修改的位置。</p><dl><dt>反馈方式</dt><dd>用青绿色虚线表示返回上游的改进建议，实线保持主流程方向。</dd><dt>表达重点</dt><dd>标签写清反馈内容，避免让线型承担全部解释。</dd></dl></article>
+<article class="role train" id="r04"><span class="tag">04 / 内容</span><h3>核对表达</h3><p class="question">保持原意与事实边界。</p><dl><dt>检查重点</dt><dd>核对名称、术语、数值与论述，使标题、摘要和详细内容保持一致。</dd><dt>阅读提示</dt><dd>有来源的信息保留来源，未知信息不作推断。</dd></dl></article>
+<article class="role train" id="r05"><span class="tag">05 / 视觉</span><h3>校对版式</h3><p class="question">用一致的尺度建立秩序。</p><dl><dt>检查重点</dt><dd>保留纸色背景、细边框和分组配色，让字号、间距与对齐形成清晰层级。</dd><dt>阅读提示</dt><dd>重点通过位置与字重呈现，减少无语义的装饰。</dd></dl></article>
+<article class="role train" id="r06"><span class="tag">06 / 阅读</span><h3>验证阅读体验</h3><p class="question">在不同尺寸下保持可读。</p><dl><dt>检查重点</dt><dd>桌面展开全貌，手机重排正文；宽流程图仅在图框内横向滑动。</dd><dt>阅读提示</dt><dd>节点链接跳转到对应说明，打印时保留图形与文字。</dd></dl></article>
+</div></section>
+<section class="section" id="stages"><h2>让内容逐步成形</h2><p class="intro">阶段列表使用清晰的分隔与稳定的列宽，也可用于步骤、里程碑或其他有序信息。</p><div class="timeline">
+<article class="step"><div class="date">STEP 01<small>整理材料</small></div><h3>确认结构</h3><p>明确主要结论、阅读顺序与必要的关系图，让信息先形成清楚的层次。</p></article>
+<article class="step"><div class="date">STEP 02<small>生成页面</small></div><h3>完成编排</h3><p>根据内容选择模块，统一正文、卡片、流程图和补充说明的视觉尺度。</p></article>
+<article class="step"><div class="date">STEP 03<small>检查交付</small></div><h3>验证成品</h3><p>查看桌面、手机和打印效果，核对锚点、图例与所有实际内容。</p></article>
+</div></section>
+<div class="notes"><article><h3>统一视觉语言</h3><p>纸色背景、墨绿正文和低饱和分组色构成页面基调。边框承担分隔作用，字号与留白建立阅读节奏。</p><p>页面保留原生文本和矢量流程图，便于后续编辑与分享。</p></article><article><h3>让版式服务内容</h3><p>本页仅展示组件与流程图风格。新页面可以采用不同的章节顺序、节点数量和信息结构。</p><p>有依赖时展示连线，有反馈时使用虚线；简单内容可以保持简单。</p></article></div>
+</main>
+<footer><div class="shell">HTML 风格底稿 · 暖白纸色 / 墨绿主题 / 原生 SVG</div></footer>
+</body>
+</html>
